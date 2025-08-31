@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: #111;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.85);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      transform: scale(1.1);
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 100px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    section > * {
+      z-index: 1;
+    }
+
+    /* Background Images */
+    #home {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+    }
+
+    #about {
+      background: url('https://images.unsplash.com/photo-1503264116251-35a269479413') no-repeat center center/cover;
+    }
+
+    #contact {
+      background: url('https://images.unsplash.com/photo-1521791136064-7986c2920216') no-repeat center center/cover;
+    }
+
+    /* Content Boxes */
+    .content-box {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 15px;
+      max-width: 800px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* Contact Form */
+    form {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 450px;
+      margin-top: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    input {
+      background: rgba(255,255,255,0.9);
+    }
+
+    button {
+      background: #ffd700;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav a {
+        display: block;
+        margin: 5px 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="logo">MyCompany</div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section id="home">
+    <div class="content-box">
+      <h1>Welcome to Our Community</h1>
+      <p>We bring together passionate individuals from around the globe to collaborate, learn, and grow together.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="content-box">
+      <h2>About Us</h2>
+      <p>At MyCompany, we believe in empowering people through connection and innovation. Our platform offers opportunities to network, gain new skills, and share ideas with like-minded individuals.</p>
+      <p>Whether you’re an aspiring professional or a seasoned expert, we provide the tools and community to help you reach your goals.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="content-box">
+      <h2>Contact Us</h2>
+      <p>We’d love to hear from you. Fill out the form below to join us or ask any questions you may have.</p>
+      <form onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <input type="tel" placeholder="Your Phone" required />
+        <button type="submit">Join Now</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Change navbar style on scroll
+    window.addEventListener("scroll", function () {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // Redirect after form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("Thank you for joining! Redirecting...");
+      window.location.href = "success.html";
+    }
+  </script>
+</body>
+</html>
